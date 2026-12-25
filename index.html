@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en" class="flat">
+<head>
+<meta charset="utf-8">
+<title>Churnaut</title>
+<meta name="claude:search" content="Marketing website for Churnaut, which connects outreach links to website personalisation and Slack sales alerts. Black, white and grey, with a liquid glass chain link that travels through the page, a live intent demo, pricing and FAQ. Visitors can type a prospect's name to see the site change and book a demo.">
+<meta name="description" content="Churnaut adds a secure token to your outreach links. When a prospect clicks, your website shows the version meant for them and the account owner gets a Slack alert.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#ececec">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%23111'/%3E%3Crect x='10.5' y='5.5' width='11' height='21' rx='5.5' fill='none' stroke='%23fff' stroke-width='3.4' transform='rotate(35 16 16)'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="css/site.css">
+</head>
+<body>
+<a class="skip" href="#how">Skip to content</a>
+<canvas id="gl" aria-hidden="true"></canvas>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="mark" viewBox="0 0 32 32"><g fill="none" stroke="currentColor" stroke-width="3.6"><rect x="10.4" y="4.6" width="11.2" height="22.8" rx="5.6" transform="rotate(35 16 16)"/></g><circle cx="21.4" cy="8.2" r="2.1" fill="currentColor"/></symbol>
+  <symbol id="i-mail" viewBox="0 0 24 24"><path d="M3 6h18v12H3zM3 6l9 7 9-7"/></symbol>
+  <symbol id="i-msg" viewBox="0 0 24 24"><path d="M4 5h16v11H11l-4 4v-4H4z"/></symbol>
+  <symbol id="i-pdf" viewBox="0 0 24 24"><path d="M14 3H6v18h12V7zM14 3v4h4"/></symbol>
+  <symbol id="i-news" viewBox="0 0 24 24"><path d="M4 6h16M4 10h16M4 14h16M4 18h10"/></symbol>
+  <symbol id="i-sms" viewBox="0 0 24 24"><path d="M8 3h8a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2zM10.5 18h3"/></symbol>
+</svg>
+
+<header class="nav" id="nav">
+  <a class="logo" href="#top" data-g="pill"><svg aria-hidden="true"><use href="#mark"/></svg><span>Churnaut</span></a>
+  <nav class="rail" data-g="pill" aria-label="Main">
+    <span class="thumb" data-thumb aria-hidden="true"></span>
+    <a href="#how">How it works</a><a href="#channels">Channels</a><a href="#compare">Compare</a><a href="#scout">Scout AI</a><a href="#pricing">Pricing</a><a href="#faq">FAQ</a>
+  </nav>
+  <button class="view" id="view" type="button" role="switch" aria-checked="false" data-g="pill">
+    <span class="thumb" data-vthumb aria-hidden="true"></span>
+    <span class="v0">Stranger</span><span class="v1" data-n>Maya</span><span class="sr">: switch the site to your prospect’s version</span>
+  </button>
+  <a class="cta" href="#book" data-book data-g="btn">Book a demo</a>
+  <button class="burger" id="burger" type="button" aria-expanded="false" aria-controls="menu" data-g="pill"><span id="burger-t">Menu</span></button>
+</header>
+<div class="menu" id="menu" hidden>
+  <div class="sheet" data-g="panel">
+    <a href="#how">How it works</a><a href="#channels">Channels</a><a href="#compare">Compare</a><a href="#scout">Scout AI</a><a href="#setup">Setup</a><a href="#pricing">Pricing</a><a href="#faq">FAQ</a>
+    <button type="button" class="calm" data-calm>Turn motion off</button>
+  </div>
+</div>
+
+<main id="main">
+
+<section id="top" data-ground="light"><div class="stage hero" data-stage>
+  <h1 data-gl data-a="Your CRM knows|who they are.|Your website|should too." data-b="Your CRM knows|who {n} is.|Your website|does now." data-am="Your CRM|knows who|they are.|Your website|should too." data-bm="Your CRM|knows who|{n} is.|Your website|does now.">Your CRM knows who they are. Your website should too.</h1>
+  <div class="foot">
+    <p class="lead">Churnaut adds a secure token to your outreach links. When a prospect clicks, your site shows the version meant for them, and the account owner gets a Slack alert.</p>
+    <div class="acts"><a class="btn" href="#book" data-book data-g="btn" data-d=".12">Book a demo</a><a class="btn two" href="#how" data-g="btn2" data-d=".2">See how it works</a></div>
+    <form class="who" id="who" data-g="pill" data-d=".3" autocomplete="off">
+      <p id="who-t">Put a prospect in the link</p>
+      <label><span class="sr">First name</span><input id="who-n" name="prospect" value="Maya" maxlength="12" spellcheck="false" aria-describedby="who-h"></label>
+      <label class="co"><i aria-hidden="true">at</i><span class="sr">Company</span><input id="who-c" name="org" value="Northwind" maxlength="16" spellcheck="false" aria-describedby="who-h"></label>
+      <p class="hint" id="who-h">Example prospect. Type your own: it stays in this browser.</p>
+    </form>
+  </div>
+</div></section>
+
+<section id="problem" data-ground="light"><div class="stage prob" data-stage>
+  <h2 data-gl data-a="They click.|They land with|everyone else." data-b="{n} clicks.|{n} lands on|{n}’s page." data-am="They click.|They land|with everyone|else." data-bm="{n} clicks.|{n} lands on|{n}’s page.">They click. They land with everyone else.</h2>
+  <p class="lead" data-g="panel" data-d=".15" data-a="Reps research every prospect. Then the click opens the same homepage a stranger gets. The visitor stays anonymous, leaves, and the intent is lost." data-b="The token in the link says which contact it was sent to. The page is ready before it paints, and the rep knows it was opened.">Reps research every prospect. Then the click opens the same homepage a stranger gets. The visitor stays anonymous, leaves, and the intent is lost.</p>
+</div></section>
+
+<section id="how" data-ground="dark"><div class="stage how" data-stage>
+  <h2 class="tag">How it works</h2>
+  <article class="beat b1" data-beat>
+    <div class="ph url" id="ph-url"><span>yoursite.com/<b>?c=7Kq9vR</b></span></div>
+    <div class="copy"><h3 data-gl data-a="The link|carries a token." data-am="The link|carries|a token.">The link carries a token.</h3><p>Churnaut appends a secure token to every outreach link you send.</p></div>
+  </article>
+  <article class="beat b2" data-beat>
+    <div class="copy"><h3 data-gl data-a="One click|finds the record." data-am="One click|finds the|record.">One click finds the record.</h3><p>The token matches the click to the contact in your CRM.</p></div>
+    <div class="ph card" id="ph-card"><dl><dt data-who="{n}, VP Sales">Maya, VP Sales</dt><dd data-who="{c}">Northwind</dd></dl></div>
+  </article>
+  <article class="beat b3" data-beat>
+    <div class="copy"><h3 data-gl data-a="The page changes|before it paints." data-am="The page|changes before|it paints.">The page changes before it paints.</h3><p>An edge snippet swaps headlines, case studies, logos and CTAs in their existing places. No layout shift.</p></div>
+    <div class="ph pageph" id="ph-page"><div class="mini a"><b>The platform for modern teams.</b><span>Learn more</span></div><div class="mini b"><b data-who="{c}, stop losing warm replies.">Northwind, stop losing warm replies.</b><span>Book with Sam</span></div></div>
+  </article>
+  <article class="beat b4" data-beat>
+    <div class="copy"><h3 data-gl data-a="The owner hears|within minutes." data-am="The owner|hears within|minutes.">The owner hears within minutes.</h3><p>Scout AI scores the visit and sends the account owner a Slack summary, so they can follow up while it matters.</p></div>
+    <div class="ph alert" id="ph-alert"><p class="from"><b>Scout AI</b> in Slack</p><p class="say" data-who="{n} at {c} is on your site now.">Maya at Northwind is on your site now.</p><p>Read Pricing twice, then the Salesforce page. Intent is high.</p><p class="by">Example alert to Sam, the account owner</p></div>
+  </article>
+  <div class="steps" role="group" aria-label="Steps" data-g="pill" data-d=".2"><span class="thumb" data-sthumb aria-hidden="true"></span><button type="button">Tag</button><button type="button">Match</button><button type="button">Swap</button><button type="button">Alert</button></div>
+</div></section>
+
+<section id="channels" data-ground="light"><div class="stage chan" data-stage>
+  <div class="hd"><h2 class="tag">Channels</h2><p class="big">The channel changes. The token doesn’t.</p></div>
+  <div class="ph icon" id="ph-icon"></div>
+  <div class="tabs" role="tablist" aria-label="Channels" data-g="pill" data-d=".15"><span class="thumb" data-cthumb aria-hidden="true"></span>
+    <button role="tab" type="button" id="ct0" aria-controls="chan-p" aria-selected="true"><svg><use href="#i-mail"/></svg><span>Email</span></button>
+    <button role="tab" type="button" id="ct1" aria-controls="chan-p" aria-selected="false" tabindex="-1"><svg><use href="#i-msg"/></svg><span>LinkedIn</span></button>
+    <button role="tab" type="button" id="ct2" aria-controls="chan-p" aria-selected="false" tabindex="-1"><svg><use href="#i-pdf"/></svg><span>PDF decks</span></button>
+    <button role="tab" type="button" id="ct3" aria-controls="chan-p" aria-selected="false" tabindex="-1"><svg><use href="#i-news"/></svg><span>Newsletters</span></button>
+    <button role="tab" type="button" id="ct4" aria-controls="chan-p" aria-selected="false" tabindex="-1"><svg><use href="#i-sms"/></svg><span>SMS, WhatsApp</span></button>
+  </div>
+  <p class="cap" id="chan-p" role="tabpanel" aria-labelledby="ct0" aria-live="polite">Cold sequences and one-to-one email.</p>
+  <ul class="flatlist"><li>Email</li><li>LinkedIn messages</li><li>Links inside PDF decks</li><li>Newsletters such as Substack and Mailchimp</li><li>SMS and WhatsApp</li></ul>
+</div></section>
+
+<section id="compare" data-ground="dark"><div class="stage diff" data-stage>
+  <h2 data-gl data-a="Same visitor,|three kinds of glass." data-am="Same visitor,|three kinds|of glass.">Same visitor, three kinds of glass.</h2>
+  <div class="panes" id="panes">
+    <div class="pane"><div class="glass" data-g="reed" data-press tabindex="-1"></div><h3>IP lookup</h3><p>Infers a company from a network. Struggles with remote buyers.</p></div>
+    <div class="pane"><div class="glass" data-g="block" data-d=".1" data-press tabindex="-1"></div><h3>Cookies</h3><p>Can be blocked. Then there is nothing to read.</p></div>
+    <div class="pane"><div class="glass" data-g="lens" data-d=".2" data-press tabindex="-1"></div><h3>The link you sent</h3><p>Carries the recipient’s token, so the page knows who it was sent to.</p></div>
+  </div>
+  <p class="note">If a link is forwarded, it still carries the original recipient’s token. Churnaut can’t identify who forwarded it or who received it.</p>
+</div></section>
+
+<section id="scout" data-ground="dark"><div class="stage scout" data-stage>
+  <div class="hd"><h2 data-gl data-a="Scout AI reads|the visit. Here’s yours." data-am="Scout AI reads|the visit.|Here’s yours.">Scout AI reads the visit. Here’s yours.</h2></div>
+  <div class="ph ring" id="ph-ring"><b class="sr"><span id="score">0</span> out of 100, demo intent score</b></div>
+  <div class="slack" data-g="panel" data-d=".15"><p class="from"><svg aria-hidden="true"><use href="#mark"/></svg><b>Scout AI</b><time id="sc-t">now</time></p><p class="say" id="sc-say">Someone is reading your site.</p><p id="sc-why">Scroll, open things, look at pricing. The note rewrites itself.</p></div>
+  <div class="rods" id="rods" aria-hidden="true"></div>
+  <p class="note">A live demo of the idea, scored from your time on this page. It runs in your browser and nothing is sent.</p>
+</div></section>
+
+<section id="setup" data-ground="light"><div class="stage setup" data-stage>
+  <div class="hd"><h2 data-gl data-a="Live in under|five minutes.">Live in under five minutes.</h2><p class="lead">One script in your site header. No rebuild, no heavyweight personalisation suite.</p></div>
+  <div class="snip" data-g="panel" data-d=".1"><code>&lt;script src="churnaut.js" data-site="your-id"&gt;&lt;/script&gt;</code><button type="button" id="copy" data-g="btn2" data-d=".2">Copy</button><p class="hint">Sample. Your real snippet comes with your account.</p></div>
+  <dl class="facts"><div><dt>2KB</dt><dd>script</dd></div><div><dt>&lt;5 min</dt><dd>to set up</dd></div><div><dt>&lt;45ms</dt><dd>to resolve</dd></div></dl>
+  <div class="ph drum" id="ph-drum"><p class="works">Works with</p><div class="bar"></div><ul><li>HubSpot</li><li>Salesforce</li><li>Outreach</li><li>Pipedrive</li><li>Zoho</li><li>Webhooks</li></ul></div>
+</div></section>
+
+<section id="pricing" data-ground="light"><div class="stage price" data-stage>
+  <div class="hd"><h2 data-gl data-a="Fill it as you grow." data-b="Pricing for {c}." data-am="Fill it as|you grow." data-bm="Pricing for|{c}.">Pricing: fill it as you grow.</h2><p>Priced per month. A resolve is one click matched to a CRM record.</p></div>
+  <div class="plans" id="plans">
+    <article class="plan" style="--i:0" data-g="slab" data-lv=".2" data-d=".05"><h3>Starter</h3><p class="amt"><b>$199</b> a month</p><a class="btn" href="#book" data-book="Starter" data-g="btn2" data-d=".25">Book a demo</a><p class="res"><b>500</b> resolves</p><ul><li>1 domain</li><li>5 rules</li><li>HubSpot sync</li><li>Webhooks</li></ul></article>
+    <article class="plan pop" style="--i:1" data-g="slab" data-lv=".56" data-d=".12"><h3>Growth <em>Popular</em></h3><p class="amt"><b>$399</b> a month</p><a class="btn" href="#book" data-book="Growth" data-g="btn" data-d=".3">Book a demo</a><p class="res"><b>5,000</b> resolves</p><ul><li>3 domains</li><li>Unlimited rules</li><li>HubSpot, Pipedrive, Zoho</li><li>Scout AI</li></ul></article>
+    <article class="plan" style="--i:2" data-g="slab" data-lv="1" data-d=".19"><h3>Pro</h3><p class="amt"><b>$799</b> a month</p><a class="btn" href="#book" data-book="Pro" data-g="btn2" data-d=".35">Book a demo</a><p class="res"><b>Unlimited</b> resolves</p><ul><li>10 domains</li><li>Unlimited rules</li><li>All CRM integrations</li><li>Dedicated onboarding</li></ul></article>
+  </div>
+  <div class="pdots" role="group" aria-label="Plans" data-g="pill" data-d=".2"><span class="thumb" data-pthumb aria-hidden="true"></span><button type="button">Starter</button><button type="button">Growth</button><button type="button">Pro</button></div>
+</div></section>
+
+<section id="faq" data-ground="dark"><div class="stage faq" data-stage>
+  <div class="hd"><h2 data-gl data-a="Fair|questions.">Fair questions.</h2><div class="ph qm" id="ph-qm"></div></div>
+  <div class="qs" id="qs">
+    <div class="q" data-g="faq"><h3><button type="button" aria-expanded="false" aria-controls="a1" id="q1">What if a link gets forwarded?</button></h3><div class="a" id="a1" role="region" aria-labelledby="q1"><p>It still carries the original recipient’s token, so the page shows their version. Churnaut can’t identify who forwarded it or who received it.</p></div></div>
+    <div class="q" data-g="faq" data-d=".04"><h3><button type="button" aria-expanded="false" aria-controls="a2" id="q2">How is this different from IP tools?</button></h3><div class="a" id="a2" role="region" aria-labelledby="q2"><p>They infer a company from a network, which struggles when buyers work remotely. Churnaut uses the link you sent.</p></div></div>
+    <div class="q" data-g="faq" data-d=".08"><h3><button type="button" aria-expanded="false" aria-controls="a3" id="q3">What if cookies are blocked?</button></h3><div class="a" id="a3" role="region" aria-labelledby="q3"><p>The match comes from the token in the link, not from a cookie.</p></div></div>
+    <div class="q" data-g="faq" data-d=".12"><h3><button type="button" aria-expanded="false" aria-controls="a4" id="q4">Will it slow my site down?</button></h3><div class="a" id="a4" role="region" aria-labelledby="q4"><p>The script is 2KB and links resolve in under 45ms. Content swaps before the page paints, which avoids layout shift.</p></div></div>
+    <div class="q" data-g="faq" data-d=".16"><h3><button type="button" aria-expanded="false" aria-controls="a5" id="q5">Which tools does it work with?</button></h3><div class="a" id="a5" role="region" aria-labelledby="q5"><p>HubSpot, Salesforce, Outreach, Pipedrive, Zoho and webhooks. What’s included depends on your plan.</p></div></div>
+    <div class="q" data-g="faq" data-d=".2"><h3><button type="button" aria-expanded="false" aria-controls="a6" id="q6">What do other visitors see?</button></h3><div class="a" id="a6" role="region" aria-labelledby="q6"><p>Your normal website. Only links carrying a token change the page.</p></div></div>
+  </div>
+</div></section>
+
+<section id="book" data-ground="light"><div class="stage end" data-stage>
+  <h2 data-gl data-a="Stop greeting|prospects like|strangers." data-b="Make {c}|feel|expected." data-am="Stop|greeting|prospects|like|strangers." data-bm="Make|{c}|feel|expected.">Stop greeting prospects like strangers.</h2>
+  <div class="foot">
+    <div class="acts"><button class="btn xl" type="button" data-book data-g="btn">Book a demo</button></div>
+    <p class="mail">or write to <a href="mailto:contact@churnaut.com">contact@churnaut.com</a></p>
+    <footer data-g="pill" data-d=".2"><span>© 2026 Churnaut</span><a href="#top">Back to top</a><button type="button" class="calm" data-calm>Turn motion off</button></footer>
+  </div>
+</div></section>
+</main>
+
+<div class="dlg" id="dlg" hidden>
+  <div class="card" role="dialog" aria-modal="true" aria-labelledby="dlg-t" data-g="panel">
+    <h2 id="dlg-t">Book a demo</h2>
+    <form id="bk" novalidate>
+      <label for="bk-n">Name</label><input id="bk-n" name="name" autocomplete="name" data-g="field">
+      <label for="bk-e">Work email</label><input id="bk-e" name="email" type="email" autocomplete="email" data-g="field" data-d=".05" aria-describedby="bk-x">
+      <p class="err" id="bk-x" role="alert"></p>
+      <fieldset><legend>Which CRM do you use?</legend><div class="chips" id="chips"><label><input type="radio" name="crm" value="HubSpot"><span>HubSpot</span></label><label><input type="radio" name="crm" value="Salesforce"><span>Salesforce</span></label><label><input type="radio" name="crm" value="Pipedrive"><span>Pipedrive</span></label><label><input type="radio" name="crm" value="Zoho"><span>Zoho</span></label><label><input type="radio" name="crm" value="Something else"><span>Other</span></label></div></fieldset>
+      <button class="btn" type="submit" data-g="btn" data-d=".1">Open email to send</button>
+      <p class="hint">This drafts an email in your mail app. Nothing is sent until you press send. Or write to <a href="mailto:contact@churnaut.com">contact@churnaut.com</a>. <button type="button" id="cpmail">Copy address</button></p>
+    </form>
+    <button class="x" type="button" id="dlg-x" data-g="btn2" aria-label="Close">Close</button>
+  </div>
+</div>
+<div class="sr" aria-live="polite" id="live"></div>
+
+<script src="js/core.js"></script>
+<script src="js/shaders.js"></script>
+<script src="js/shapes.js"></script>
+<script src="js/glass.js"></script>
+<script src="js/ui.js"></script>
+<script src="js/stage.js"></script>
+</body>
+</html>
